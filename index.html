@@ -26,6 +26,15 @@
             color: #e8dfc5;
             font-family: 'Cormorant Garamond', serif;
         }
+
+        body.lock-scroll {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        body.lock-scroll .navbar {
+            visibility: hidden;
+        }
         
         .navbar {
             background: rgba(12, 22, 16, 0.95);
@@ -280,7 +289,7 @@
     </style>
 </head>
 
-<body>
+<body class="lock-scroll">
     
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container">
@@ -292,8 +301,7 @@
             
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#home">HOME</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#couple">COUPLE</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#couple">BRIDES</a></li>
                     <li class="nav-item"><a class="nav-link" href="#event">EVENT</a></li>
                     <li class="nav-item"><a class="nav-link" href="#gallery">GALLERY</a></li>
                     <li class="nav-item"><a class="nav-link" href="#rsvp">RSVP</a></li>
@@ -549,10 +557,13 @@
         
         function openInvitation() {
             const music = document.getElementById("backsound");
-            
-            music.play();
-            
+
+            music.play().catch(function(error) {
+                console.log("Musik tidak dapat diputar:", error);
+            });
+
             document.getElementById("home").style.display = "none";
+            document.body.classList.remove("lock-scroll");
         }
         
     </script>
